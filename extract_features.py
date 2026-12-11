@@ -22,7 +22,7 @@ top-N subset, so they stay internally consistent with each other. The
 positional features instead come from the actual board, replayed from
 originalSgf.
 
-Columns written (exercise_features.csv) - 27 total: 5 metadata + 22 features.
+Columns written (exercise_features.csv) - 29 total: 5 metadata + 24 features.
   Metadados (not features - kept for traceability, drop before KMeans):
     correlationId, criticalPointIndex, move, phase, winrateDrop
 
@@ -82,6 +82,15 @@ Columns written (exercise_features.csv) - 27 total: 5 metadata + 22 features.
                                         on the board (not just near the move) - small means
                                         this move is near the player's weakest group
     weakest_opponent_group_distance  - same, for the opponent's weakest group
+    local_own_group_min_liberties    - fewest liberties among own-color groups that have a
+                                        stone inside the same local window used for the
+                                        density features (LOCAL_GROUP_SAFE_SENTINEL if none
+                                        do) - unlike nearest_own_group_liberties, this only
+                                        looks at groups actually touching the local area, so
+                                        it should react to tactical contact right at the move
+                                        rather than to whichever own stone happens to be
+                                        closest even if it's healthy and the fight is elsewhere
+    local_opponent_group_min_liberties - same, for the opponent's groups
 
 Usage:
     python extract_features.py --input exercise_analysis.jsonl --output exercise_features.csv
@@ -97,6 +106,11 @@ from pathlib import Path
 
 # Radius (in board points) of the local window used for the stone-density features.
 LOCAL_DENSITY_RADIUS = 3
+
+# Sentinel for local_own/opponent_group_min_liberties when no group of that color has a
+# stone inside the local window - higher than any liberty count seen in practice, so it
+# reads as "nothing to worry about nearby" rather than as a real (small) liberty count.
+LOCAL_GROUP_SAFE_SENTINEL = 20
 
 GTP_COLUMNS = "ABCDEFGHJKLMNOPQRST"  # skips "I", same convention KataGo's GTP output uses
 COORD_PATTERN = re.compile(r"^([A-T])(\d{1,2})$")
@@ -296,6 +310,8 @@ def extractPositionalFeatures(board: dict, movePoint, ownColor: str,
             "local_group_count": 0,
             "weakest_own_group_distance": boardDiagonal,
             "weakest_opponent_group_distance": boardDiagonal,
+            "local_own_group_min_liberties": LOCAL_GROUP_SAFE_SENTINEL,
+            "local_opponent_group_min_liberties": LOCAL_GROUP_SAFE_SENTINEL,
         }
 
     x0, y0 = movePoint
@@ -348,6 +364,21 @@ def extractPositionalFeatures(board: dict, movePoint, ownColor: str,
 
     edgeDistance = min(x0, boardXSize - 1 - x0, y0 - 1, boardYSize - y0)
 
+    localOwnGroupLiberties = [
+        groupLibertiesByIndex[index] for index in localGroupIndices
+        if groups[index][0] == ownColor
+    ]
+    localOpponentGroupLiberties = [
+        groupLibertiesByIndex[index] for index in localGroupIndices
+        if groups[index][0] == opponentColor
+    ]
+    localOwnGroupMinLiberties = (
+        min(localOwnGroupLiberties) if localOwnGroupLiberties else LOCAL_GROUP_SAFE_SENTINEL
+    )
+    localOpponentGroupMinLiberties = (
+        min(localOpponentGroupLiberties) if localOpponentGroupLiberties else LOCAL_GROUP_SAFE_SENTINEL
+    )
+
     if nearestOwnPoint is not None:
         ownGroupIndex = groupIndexByPoint[nearestOwnPoint]
         nearestOwnGroupLiberties = groupLibertiesByIndex[ownGroupIndex]
@@ -393,6 +424,8 @@ def extractPositionalFeatures(board: dict, movePoint, ownColor: str,
         "local_group_count": len(localGroupIndices),
         "weakest_own_group_distance": weakestOwnDistance,
         "weakest_opponent_group_distance": weakestOpponentDistance,
+        "local_own_group_min_liberties": localOwnGroupMinLiberties,
+        "local_opponent_group_min_liberties": localOpponentGroupMinLiberties,
     }
 
 
@@ -509,6 +542,7 @@ FEATURE_COLUMNS = [
     "nearest_opponent_group_liberties", "nearest_opponent_group_size",
     "local_group_count",
     "weakest_own_group_distance", "weakest_opponent_group_distance",
+    "local_own_group_min_liberties", "local_opponent_group_min_liberties",
 ]
 IDENTIFIER_COLUMNS = ["correlationId", "criticalPointIndex", "move", "phase", "winrateDrop"]
 
