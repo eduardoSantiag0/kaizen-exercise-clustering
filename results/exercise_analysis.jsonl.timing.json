@@ -1,0 +1,9 @@
+{
+  "requestsTimed": 14,
+  "totalSeconds": 466.7009999996517,
+  "avgSeconds": 33.33578571426084,
+  "minSeconds": 13.968000000109896,
+  "maxSeconds": 46.51599999982864,
+  "wallClockSeconds": 76.39000000013039,
+  "failures": 3
+}

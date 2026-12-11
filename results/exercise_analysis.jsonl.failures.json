@@ -1,0 +1,14 @@
+[
+  {
+    "correlationId": "00000625",
+    "error": "no moves in SGF"
+  },
+  {
+    "correlationId": "00235425",
+    "error": "no moves in SGF"
+  },
+  {
+    "correlationId": "00235567",
+    "error": "job 4b4aabe7-128a-4580-b1ca-65756c40533e-u1 ended with status FAILED: {\"delayTime\": 34533, \"error\": \"Illegal move 200: R17\", \"executionTime\": 847, \"id\": \"4b4aabe7-128a-4580-b1ca-65756c40533e-u1\", \"status\": \"FAILED\", \"workerId\": \"949xd1vggriylx\"}"
+  }
+]
