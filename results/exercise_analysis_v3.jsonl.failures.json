@@ -1,0 +1,30 @@
+[
+  {
+    "correlationId": "00000180",
+    "error": "job 52a6930d-7259-4fd6-8c19-98e727046fdb-u2 ended with status FAILED: {\"delayTime\": 19987, \"error\": \"KataGo n\\u00e3o respondeu a tempo; processo reiniciado\", \"executionTime\": 78537, \"id\": \"52a6930d-7259-4fd6-8c19-98e727046fdb-u2\", \"status\": \"FAILED\", \"workerId\": \"pnbbmgb5rzlbsv\"}"
+  },
+  {
+    "correlationId": "00000289",
+    "error": "job a81a015c-0ff5-4418-a5d5-5d4b2bbf517e-u2 ended with status FAILED: {\"delayTime\": 24843, \"error\": \"KataGo n\\u00e3o respondeu a tempo; processo reiniciado\", \"executionTime\": 67745, \"id\": \"a81a015c-0ff5-4418-a5d5-5d4b2bbf517e-u2\", \"status\": \"FAILED\", \"workerId\": \"vsbwc309zmu645\"}"
+  },
+  {
+    "correlationId": "00000625",
+    "error": "no moves in SGF"
+  },
+  {
+    "correlationId": "00000818",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "correlationId": "00235255",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "correlationId": "00235425",
+    "error": "no moves in SGF"
+  },
+  {
+    "correlationId": "00235567",
+    "error": "job d25cd354-96ed-4db6-8eaf-fe34b552278d-u2 ended with status FAILED: {\"delayTime\": 25862, \"error\": \"Illegal move 200: R17\", \"executionTime\": 805, \"id\": \"d25cd354-96ed-4db6-8eaf-fe34b552278d-u2\", \"status\": \"FAILED\", \"workerId\": \"wcz7e5jwwodvzc\"}"
+  }
+]

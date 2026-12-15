@@ -62,7 +62,7 @@ RANDOM_STATE = 42
 
 
 def readFiltered(csvPath: Path) -> pd.DataFrame:
-    frame = pd.read_csv(csvPath)
+    frame = pd.read_csv(csvPath, dtype={"correlationId": str})
     keep = (
         (frame["move"].str.lower() != "pass")
         & (frame["nearest_own_stone"] > 0)
